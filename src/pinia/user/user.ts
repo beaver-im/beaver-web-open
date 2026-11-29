@@ -47,33 +47,24 @@ export const useUserStore = defineStore("useUserStore", {
       return true
     },
 
-    // 刷新验票 + 刷新资料：验票接口任何失败（HTTP 401 或业务 code != 0）都视为登录态失效，
-    // 必须跳登录，不能让本地"假登录"状态继续停留在页面上。
+    // 刷新验票 + 刷新资料：返回信封一定正常（网络异常/401 由请求封装统一处理），
+    // 这里只判 code：非 0 即登录态失效，清本地登录态并跳登录页，不嵌套 try/catch。
     async refreshUserInfo(): Promise<boolean> {
       if (!this.isLoggedIn) return false
-      try {
-        const response = await getUserInfoApi()
-        if (response.code !== 0 || !response.result) {
-          // 业务码非 0：服务端明确拒绝，清 store + localStorage 并跳登录页
-          this.userInfo = null
-          redirectToLogin()
-          return false
-        }
-        this.userInfo = {
-          ...this.userInfo!,
-          userId: response.result.userId || this.userInfo!.userId,
-          nickName: response.result.nickName || this.userInfo!.nickName,
-          avatar: response.result.avatar || ""
-        }
-        writeUserInfo(this.userInfo)
-        return true
-      } catch {
-        // HTTP 401 拦截器已经跳过一次（幂等）；网络异常等同样验不了票，统一清掉并跳登录。
-        // 不清 store 的话 main.ts 会误判为已登录继续挂载。
+      const response = await getUserInfoApi()
+      if (response.code !== 0 || !response.result) {
         this.userInfo = null
         redirectToLogin()
         return false
       }
+      this.userInfo = {
+        ...this.userInfo!,
+        userId: response.result.userId || this.userInfo!.userId,
+        nickName: response.result.nickName || this.userInfo!.nickName,
+        avatar: response.result.avatar || ""
+      }
+      writeUserInfo(this.userInfo)
+      return true
     },
 
     logout() {

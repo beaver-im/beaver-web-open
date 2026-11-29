@@ -23,6 +23,7 @@ import { createPinia } from "pinia"
 import { createApp } from "vue"
 import App from "./App.vue"
 import { useUserStore } from "@/pinia/user/user"
+import { redirectToLogin } from "@/utils/request"
 
 import router from "./router"
 // 顺序不可调换：先加载 EP 编译后的 CSS，再用 --el-* 变量覆盖它，最后加载全局样式
@@ -42,7 +43,12 @@ app.use(router)
 const userStore = useUserStore(pinia)
 const wasLoggedIn = userStore.isLoggedIn
 if (wasLoggedIn) {
-  await userStore.refreshUserInfo()
+  // 网络异常会以 rejected Promise 抛出：启动编排层兜住，保证 app.mount 一定执行；
+  // 业务失败（code != 0）已在 store 内清登录态并跳登录页。
+  await userStore.refreshUserInfo().catch(() => {
+    userStore.logout()
+    redirectToLogin()
+  })
 }
 
 // 原本已登录、验票后被清掉说明正在跳登录，不再挂载避免闪屏；
