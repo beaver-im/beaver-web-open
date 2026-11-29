@@ -114,8 +114,8 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType } from "vue"
 import { ElMessage } from "element-plus"
-import { searchImUserApi } from "@/api/im"
-import type { ISearchImUserRes } from "@/types/api/im"
+import { searchImUserApi } from "@/api/auth"
+import type { ISearchImUserRes } from "@/types/auth"
 
 interface SelectedPerson {
   userId: string

@@ -67,7 +67,7 @@
 
           <footer class="bot-card__stats">
             <span class="bot-card__stat">创建于 {{ formatDate(item.createdAt) }}</span>
-            <el-icon class="bot-card__go"><Right /></el-icon>
+            <img class="ds-icon bot-card__go" :src="rightIcon" alt="" aria-hidden="true">
           </footer>
         </article>
       </div>
@@ -125,7 +125,7 @@
 import { defineComponent, onMounted, reactive, ref } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage } from "element-plus"
-import { Right } from "@element-plus/icons-vue"
+import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createBotApi, listBotsApi } from "@/api/bot"
 import type { IBotInfo } from "@/types/api/bot"
@@ -227,7 +227,7 @@ export default defineComponent({
 
     return {
       loading, list, total, page, pageSize, dialogVisible, submitting, createForm,
-      Right, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate, isPublished,
+      rightIcon, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate, isPublished,
       openCreate, goDetail, loadList, submitCreate
     }
   }

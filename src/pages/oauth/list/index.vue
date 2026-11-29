@@ -69,7 +69,7 @@
 
           <footer class="oauth-card__stats">
             <span class="oauth-card__stat">创建于 {{ formatDate(item.createdAt) }}</span>
-            <el-icon class="oauth-card__go"><Right /></el-icon>
+            <img class="ds-icon oauth-card__go" :src="rightIcon" alt="" aria-hidden="true">
           </footer>
         </article>
 
@@ -131,7 +131,7 @@
 import { computed, defineComponent, onMounted, reactive, ref } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage } from "element-plus"
-import { Right } from "@element-plus/icons-vue"
+import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createOAuthAppApi, getOAuthAppListApi } from "@/api/oauth"
 import type { IOAuthAppInfo } from "@/types/api/oauth"
@@ -222,7 +222,7 @@ export default defineComponent({
 
     return {
       loading, list, total, page, pageSize, emptyText, dialogVisible, submitting, createForm,
-      Right, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate,
+      rightIcon, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate,
       openCreate, goDetail, loadList, submitCreate
     }
   }

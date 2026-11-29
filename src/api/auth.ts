@@ -19,7 +19,7 @@
  * beaver-open-header-v1
  */
 
-import type { ILoginRes } from "@/types/auth"
+import type { ILoginRes, IUserInfoRes, ISearchImUserReq, ISearchImUserRes } from "@/types/auth"
 import config from "@/config/env"
 import { ajax } from "@/utils/request"
 
@@ -29,5 +29,22 @@ export function oauthLoginApi(data: { code: string }) {
     method: "POST",
     url: `${config.baseAPI}/beaver-open/api/open/login_public/v1/auth_oauth_login`,
     data: { oauthId: config.openOAuthId, code: data.code }
+  })
+}
+
+// 取当前登录用户资料：刷新时调一次，网关验票（失效票由响应拦截器 401 统一处理），并拉取最新昵称/头像
+export function getUserInfoApi() {
+  return ajax<IUserInfoRes>({
+    method: "GET",
+    url: `${config.baseAPI}/beaver-open/api/open/auth/v1/userInfo`
+  })
+}
+
+/** 按用户 ID / 邮箱精确查一个用户（MemberPicker） */
+export function searchImUserApi(params: ISearchImUserReq) {
+  return ajax<ISearchImUserRes>({
+    method: "GET",
+    url: `${config.baseAPI}/beaver-open/api/open/auth/v1/user_search`,
+    params
   })
 }

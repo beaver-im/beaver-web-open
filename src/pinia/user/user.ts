@@ -21,7 +21,8 @@
 
 import type { ILoginRes } from "@/types/auth"
 import { defineStore } from "pinia"
-import { oauthLoginApi } from "@/api/auth"
+import { getUserInfoApi, oauthLoginApi } from "@/api/auth"
+import { redirectToLogin } from "@/utils/request"
 import { clearUserInfo, readUserInfo, writeUserInfo } from "@/utils/storage"
 
 export const useUserStore = defineStore("useUserStore", {
@@ -32,7 +33,8 @@ export const useUserStore = defineStore("useUserStore", {
 
   getters: {
     isLoggedIn: state => !!state.userInfo?.token,
-    displayName: state => state.userInfo?.nickName || "未登录"
+    displayName: state => state.userInfo?.nickName || "未登录",
+    avatar: state => state.userInfo?.avatar || ""
   },
 
   actions: {
@@ -43,6 +45,35 @@ export const useUserStore = defineStore("useUserStore", {
       this.userInfo = response.result
       writeUserInfo(response.result)
       return true
+    },
+
+    // 刷新验票 + 刷新资料：验票接口任何失败（HTTP 401 或业务 code != 0）都视为登录态失效，
+    // 必须跳登录，不能让本地"假登录"状态继续停留在页面上。
+    async refreshUserInfo(): Promise<boolean> {
+      if (!this.isLoggedIn) return false
+      try {
+        const response = await getUserInfoApi()
+        if (response.code !== 0 || !response.result) {
+          // 业务码非 0：服务端明确拒绝，清 store + localStorage 并跳登录页
+          this.userInfo = null
+          redirectToLogin()
+          return false
+        }
+        this.userInfo = {
+          ...this.userInfo!,
+          userId: response.result.userId || this.userInfo!.userId,
+          nickName: response.result.nickName || this.userInfo!.nickName,
+          avatar: response.result.avatar || ""
+        }
+        writeUserInfo(this.userInfo)
+        return true
+      } catch {
+        // HTTP 401 拦截器已经跳过一次（幂等）；网络异常等同样验不了票，统一清掉并跳登录。
+        // 不清 store 的话 main.ts 会误判为已登录继续挂载。
+        this.userInfo = null
+        redirectToLogin()
+        return false
+      }
     },
 
     logout() {

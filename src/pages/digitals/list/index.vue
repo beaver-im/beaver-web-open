@@ -66,7 +66,7 @@
 
           <footer class="digital-card__stats">
             <span class="digital-card__stat"><b>{{ item.knowledgeCount ?? 0 }}</b> 知识库</span>
-            <el-icon class="digital-card__go"><Right /></el-icon>
+            <img class="ds-icon digital-card__go" :src="rightIcon" alt="" aria-hidden="true">
           </footer>
         </article>
       </div>
@@ -127,7 +127,7 @@
 import { onMounted, reactive, ref, defineComponent } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage } from "element-plus"
-import { Right } from "@element-plus/icons-vue"
+import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createDigitalApi, listDigitalsApi } from "@/api/digital"
 import type { IDigitalInfo } from "@/types/api/digital"
@@ -135,7 +135,6 @@ import { iconColorFor, iconLetter, iconTint } from "@/pages/digitals/components/
 
 export default defineComponent({
   name: "DigitalsListPage",
-  components: { Right },
   setup() {
     function errorMessage(err: unknown, fallback: string): string {
       if (err instanceof Error && err.message) return err.message
@@ -224,7 +223,7 @@ export default defineComponent({
     return {
       errorMessage, router, loading, loadFailed, list, total, page, pageSize, loadList,
       goDetail, isPublished, dialogVisible, submitting, createForm, openCreate, submitCreate,
-      onMounted, reactive, ref, useRouter, ElMessage, Right, createEntryIcon, createDigitalApi,
+      onMounted, reactive, ref, useRouter, ElMessage, rightIcon, createEntryIcon, createDigitalApi,
       listDigitalsApi, iconColorFor, iconLetter, iconTint
     }
   }

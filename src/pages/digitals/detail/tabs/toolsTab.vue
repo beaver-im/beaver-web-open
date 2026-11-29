@@ -89,7 +89,7 @@
         <div class="tool-grid">
           <button type="button" class="tool-card tool-card--entry" @click="openMcpForm">
             <div class="tool-card__body tool-card__body--entry">
-              <el-icon class="tool-card__plus-icon"><Plus /></el-icon>
+              <img class="tool-card__plus-icon" :src="createEntryIcon" alt="" aria-hidden="true">
               <span class="tool-card__entry-label">添加 MCP 服务</span>
               <span class="tool-card__entry-hint">维护平台 MCP 注册表</span>
             </div>
@@ -105,7 +105,7 @@
             <div class="tool-card__body">
               <div class="tool-card__row">
                 <span class="tool-card__icon tool-card__icon--mcp">
-                  <el-icon><Connection /></el-icon>
+                  <img class="tool-card__mcp-icon" :src="connectionIcon" alt="" aria-hidden="true">
                 </span>
                 <div class="tool-card__text">
                   <span class="tool-card__title">{{ item.name }}</span>
@@ -169,7 +169,7 @@
       <template v-if="detailMcp">
         <div class="tool-detail-hero">
           <span class="tool-detail-hero__icon tool-card__icon--mcp">
-            <el-icon><Connection /></el-icon>
+            <img class="tool-card__mcp-icon tool-card__mcp-icon--hero" :src="connectionIcon" alt="" aria-hidden="true">
           </span>
           <div class="tool-card__text">
             <h3 class="tool-detail-hero__name">{{ detailMcp.name }}</h3>
@@ -239,7 +239,8 @@
 <script lang="ts">
 import { computed, onMounted, reactive, ref, defineComponent } from "vue"
 import { ElMessage, ElMessageBox } from "element-plus"
-import { Connection, Plus } from "@element-plus/icons-vue"
+import connectionIcon from "@/assets/icons/connection.svg"
+import createEntryIcon from "@/assets/icons/createEntry.svg"
 import {
   deleteDigitalMcpApi, listDigitalCatalogApi, saveDigitalMcpApi
 } from "@/api/digital"
@@ -249,7 +250,6 @@ import { iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
 
 export default defineComponent({
   name: "ToolsTab",
-  components: { Connection, Plus },
   setup() {
     function errorMessage(err: unknown, fallback: string): string {
       if (err instanceof Error && err.message) return err.message
@@ -395,7 +395,7 @@ export default defineComponent({
       detailToolId, toolDetailVisible, detailTool, openToolDetail,
       mcpDetailId, mcpDetailVisible, detailMcp, openMcpDetail, removeMcp,
       mcpFormVisible, mcpSaving, mcpForm, openMcpForm, submitMcp,
-      toolTypeText, sourceText, toolCardDesc, iconLetter, iconTint
+      toolTypeText, sourceText, toolCardDesc, iconLetter, iconTint, createEntryIcon, connectionIcon
     }
   }
 })

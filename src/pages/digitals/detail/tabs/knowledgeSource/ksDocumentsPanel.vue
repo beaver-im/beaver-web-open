@@ -38,8 +38,8 @@
       <el-button size="small" link type="primary" class="panel-toolbar__quick" @click="importVisible = true">
         批量粘贴链接
       </el-button>
-      <el-button size="small" type="primary" :icon="Plus" @click="emit('add-file')">
-        添加文件
+      <el-button size="small" type="primary" @click="emit('add-file')">
+        <img class="ds-icon btn-icon" :src="plusLightIcon" alt="" aria-hidden="true">添加文件
       </el-button>
     </div>
 
@@ -94,7 +94,7 @@
 import type { PropType } from "vue"
 import { ref, onMounted, defineComponent, toRefs } from "vue"
 import { ElMessage, ElMessageBox } from "element-plus"
-import { Plus } from "@element-plus/icons-vue"
+import plusLightIcon from "@/assets/icons/plusLight.svg"
 import {
   listKnowledgeSourceDocApi,
   deleteKnowledgeSourceDocApi
@@ -209,7 +209,7 @@ export default defineComponent({
     return {
       ...toRefs(props), props, emit, formatTime, formatSync, syncModeLabel,
       indexStatusLabel, indexTagType, docs, docLoading, keyword, importVisible,
-      removingId, loadDocs, removeDoc, onImported, onMounted, ref, Plus,
+      removingId, loadDocs, removeDoc, onImported, onMounted, ref, plusLightIcon,
       listKnowledgeSourceDocApi, deleteKnowledgeSourceDocApi, ImportOnlineDocDialog
     }
   }
