@@ -1,7 +1,7 @@
 {
   "name": "beaver-web-open",
   "type": "module",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "private": true,
   "description": "Beaver Open Platform - 海狸开放平台",
   "scripts": {
