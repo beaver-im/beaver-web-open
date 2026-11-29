@@ -45,14 +45,7 @@
           @keyup.enter="goDetail(item)"
         >
           <header class="bot-card__head">
-            <img v-if="item.avatar" class="bot-card__avatar bot-card__avatar--img" :src="item.avatar" :alt="item.name">
-            <div
-              v-else
-              class="bot-card__avatar"
-              :style="{ background: iconTint(item.name), color: iconColorFor(item.name) }"
-            >
-              {{ iconLetter(item.name) }}
-            </div>
+            <img class="bot-card__avatar bot-card__avatar--img" :src="item.avatar" :alt="item.name">
             <div class="bot-card__heading">
               <h3 class="bot-card__name" :title="item.name">{{ item.name }}</h3>
               <p class="bot-card__botid">{{ item.userId ? `工号 ${item.userId}` : "工号未申请" }}</p>
@@ -129,7 +122,6 @@ import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createBotApi, listBotsApi } from "@/api/bot"
 import type { IBotInfo } from "@/types/api/bot"
-import { iconColorFor, iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
 import { setBotCredentialFlash } from "@/pages/bots/credentialFlash"
 
 export default defineComponent({
@@ -227,7 +219,7 @@ export default defineComponent({
 
     return {
       loading, list, total, page, pageSize, dialogVisible, submitting, createForm,
-      rightIcon, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate, isPublished,
+      rightIcon, createEntryIcon, formatDate, isPublished,
       openCreate, goDetail, loadList, submitCreate
     }
   }
@@ -321,11 +313,6 @@ export default defineComponent({
     width: 40px;
     height: 40px;
     border-radius: var(--ds-radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: var(--ds-weight-bold);
-    font-size: var(--ds-fs-16);
     overflow: hidden;
 
     &--img { object-fit: cover; background: var(--ds-neutral-100); }

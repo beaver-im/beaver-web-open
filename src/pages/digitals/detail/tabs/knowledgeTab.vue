@@ -78,7 +78,7 @@
           <div class="tool-card__body">
             <div class="tool-card__row">
               <span class="tool-card__icon" :style="{ background: iconTint(source.name) }">
-                {{ iconLetter(source.name) }}
+                <img class="tool-card__mcp-icon" :src="defaultIcon" alt="" aria-hidden="true">
               </span>
               <div class="tool-card__text">
                 <span class="tool-card__title">{{ source.name }}</span>
@@ -105,10 +105,11 @@ import { useRouter } from "vue-router"
 import { ElMessage } from "element-plus"
 import plusLightIcon from "@/assets/icons/plusLight.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
+import defaultIcon from "@/assets/icons/app.svg"
 import { listKnowledgeSourceApi } from "@/api/knowledge"
 import type { IKnowledgeSourceItem } from "@/types/api/knowledge"
 import { useDigitalWorkspace } from "../workspace"
-import { iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
+import { iconTint } from "@/pages/digitals/components/cardVisual"
 
 export default defineComponent({
   name: "DigitalsKnowledgeTab",
@@ -190,7 +191,7 @@ export default defineComponent({
     })
 
     return {
-      mode, needsSave, sources, loading, creating, plusLightIcon, iconTint, iconLetter, createEntryIcon,
+      mode, needsSave, sources, loading, creating, plusLightIcon, iconTint, defaultIcon, createEntryIcon,
       sourceSummary, createDigitalFirst, goCreate, openSource
     }
   }

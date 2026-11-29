@@ -48,6 +48,7 @@ export interface ICreateBotReq {
 }
 export interface ICreateBotRes {
   botId: string
+  avatar: string
   webhookUrl: string
   token: string
   secret: string

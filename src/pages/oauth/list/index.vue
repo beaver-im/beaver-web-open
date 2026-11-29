@@ -45,14 +45,7 @@
           @keyup.enter="goDetail(item)"
         >
           <header class="oauth-card__head">
-            <img v-if="item.icon" class="oauth-card__icon oauth-card__icon--img" :src="item.icon" :alt="item.name">
-            <div
-              v-else
-              class="oauth-card__icon"
-              :style="{ background: iconTint(item.name), color: iconColorFor(item.name) }"
-            >
-              {{ iconLetter(item.name) }}
-            </div>
+            <img class="oauth-card__icon oauth-card__icon--img" :src="item.icon" :alt="item.name">
             <div class="oauth-card__heading">
               <h3 class="oauth-card__name" :title="item.name">{{ item.name }}</h3>
               <p class="oauth-card__id">{{ item.oauthId }}</p>
@@ -135,7 +128,6 @@ import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createOAuthAppApi, getOAuthAppListApi } from "@/api/oauth"
 import type { IOAuthAppInfo } from "@/types/api/oauth"
-import { iconColorFor, iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
 import { setOAuthCredentialFlash } from "@/pages/oauth/credentialFlash"
 
 export default defineComponent({
@@ -222,7 +214,7 @@ export default defineComponent({
 
     return {
       loading, list, total, page, pageSize, emptyText, dialogVisible, submitting, createForm,
-      rightIcon, createEntryIcon, iconTint, iconColorFor, iconLetter, formatDate,
+      rightIcon, createEntryIcon, formatDate,
       openCreate, goDetail, loadList, submitCreate
     }
   }
@@ -316,11 +308,6 @@ export default defineComponent({
     width: 40px;
     height: 40px;
     border-radius: var(--ds-radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: var(--ds-weight-bold);
-    font-size: var(--ds-fs-16);
     overflow: hidden;
 
     &--img { object-fit: cover; background: var(--ds-neutral-100); }

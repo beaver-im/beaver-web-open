@@ -41,7 +41,6 @@
             @click="pickAvatar"
           >
             <img v-if="draft.avatar" :src="draft.avatar" alt="">
-            <template v-else>{{ (draft.name || "?").slice(0, 1) }}</template>
             <span class="identity__mask">
               <img v-if="uploadingAvatar" class="ds-icon is-loading" :src="loadingLightIcon" alt="" aria-hidden="true">
               <img v-else class="ds-icon" :src="cameraLightIcon" alt="" aria-hidden="true">

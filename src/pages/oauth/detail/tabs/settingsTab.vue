@@ -34,8 +34,7 @@
             :disabled="uploadingIcon"
             @click="pickIcon"
           >
-            <img v-if="form.icon" :src="form.icon" alt="">
-            <template v-else>{{ (form.name || "?").slice(0, 1) }}</template>
+            <img :src="form.icon || defaultIcon" alt="">
             <span class="identity__mask">
               <img v-if="uploadingIcon" class="ds-icon is-loading" :src="loadingLightIcon" alt="" aria-hidden="true">
               <img v-else class="ds-icon" :src="cameraLightIcon" alt="" aria-hidden="true">
@@ -92,6 +91,7 @@ import { useRouter } from "vue-router"
 import { ElMessage, ElMessageBox } from "element-plus"
 import cameraLightIcon from "@/assets/icons/cameraLight.svg"
 import loadingLightIcon from "@/assets/icons/loadingLight.svg"
+import defaultIcon from "@/assets/icons/app.svg"
 import { deleteOAuthAppApi, updateOAuthAppApi } from "@/api/oauth"
 import { uploadFile } from "@/utils/upload"
 import type { IOAuthAppInfo } from "@/types/api/oauth"
@@ -210,7 +210,7 @@ export default defineComponent({
     }
 
     return {
-      form, saving, deleting, uploadingIcon, iconInputRef, cameraLightIcon, loadingLightIcon,
+      form, saving, deleting, uploadingIcon, iconInputRef, cameraLightIcon, loadingLightIcon, defaultIcon,
       pickIcon, onIconChange, saveAll, removeApp
     }
   }
@@ -236,9 +236,6 @@ export default defineComponent({
     border-radius: 14px;
     border: 1px solid var(--ds-border);
     background: var(--ds-neutral-50);
-    font-size: 20px;
-    font-weight: var(--ds-weight-bold);
-    color: var(--ds-neutral-600);
     overflow: hidden;
     cursor: pointer;
 

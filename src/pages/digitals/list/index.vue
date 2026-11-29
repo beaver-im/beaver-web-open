@@ -41,14 +41,7 @@
           @keyup.enter="goDetail(item)"
         >
           <header class="digital-card__head">
-            <img v-if="item.avatar" class="digital-card__avatar digital-card__avatar--img" :src="item.avatar" :alt="item.name">
-            <div
-              v-else
-              class="digital-card__avatar"
-              :style="{ background: iconTint(item.name), color: iconColorFor(item.name) }"
-            >
-              {{ iconLetter(item.name) }}
-            </div>
+            <img class="digital-card__avatar digital-card__avatar--img" :src="item.avatar" :alt="item.name">
             <div class="digital-card__heading">
               <h3 class="digital-card__name" :title="item.name">{{ item.name }}</h3>
               <p class="digital-card__workid">{{ item.userId ? `工号 ${item.userId}` : "工号未申请" }}</p>
@@ -131,7 +124,6 @@ import rightIcon from "@/assets/icons/right.svg"
 import createEntryIcon from "@/assets/icons/createEntry.svg"
 import { createDigitalApi, listDigitalsApi } from "@/api/digital"
 import type { IDigitalInfo } from "@/types/api/digital"
-import { iconColorFor, iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
 
 export default defineComponent({
   name: "DigitalsListPage",
@@ -224,7 +216,7 @@ export default defineComponent({
       errorMessage, router, loading, loadFailed, list, total, page, pageSize, loadList,
       goDetail, isPublished, dialogVisible, submitting, createForm, openCreate, submitCreate,
       onMounted, reactive, ref, useRouter, ElMessage, rightIcon, createEntryIcon, createDigitalApi,
-      listDigitalsApi, iconColorFor, iconLetter, iconTint
+      listDigitalsApi
     }
   }
 })
@@ -271,11 +263,6 @@ export default defineComponent({
     width: 40px;
     height: 40px;
     border-radius: var(--ds-radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: var(--ds-weight-bold);
-    font-size: var(--ds-fs-16);
     overflow: hidden;
 
     &--img { object-fit: cover; background: var(--ds-neutral-100); }
