@@ -40,7 +40,9 @@
     <div class="right-menu">
       <el-dropdown>
         <div class="user-info">
-          <el-avatar :icon="User" :size="28" />
+          <el-avatar :size="28" :src="userStore.avatar || undefined">
+            <img class="nav-user-icon" :src="userIcon" alt="" aria-hidden="true">
+          </el-avatar>
           <span class="username">{{ userStore.displayName }}</span>
         </div>
         <template #dropdown>
@@ -56,7 +58,7 @@
 <script lang="ts">
 import { computed, defineComponent } from "vue"
 import { useRoute, useRouter } from "vue-router"
-import { User } from "@element-plus/icons-vue"
+import userIcon from "@/assets/icons/user.svg"
 import { useUserStore } from "@/pinia/user/user"
 
 interface Crumb {
@@ -93,7 +95,7 @@ export default defineComponent({
     }
 
     return {
-      User,
+      userIcon,
       crumbs,
       userStore,
       logout
@@ -122,6 +124,11 @@ export default defineComponent({
 .right-menu {
   flex: 0 0 auto;
   margin-left: var(--ds-space-4);
+
+  .nav-user-icon {
+    width: 16px;
+    height: 16px;
+  }
 
   .user-info {
     display: flex;

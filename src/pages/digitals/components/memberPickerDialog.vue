@@ -53,8 +53,7 @@
 
       <div v-if="result" class="picker__result">
         <span class="picker__avatar">
-          <img v-if="avatarUrl" :src="avatarUrl" alt="">
-          <template v-else>{{ (result.nickName || result.userId).slice(0, 1) }}</template>
+          <img :src="avatarUrl || defaultIcon" alt="">
         </span>
         <span class="picker__meta">
           <span class="picker__name">{{ result.nickName || result.userId }}</span>
@@ -114,8 +113,9 @@
 <script lang="ts">
 import { computed, defineComponent, ref, type PropType } from "vue"
 import { ElMessage } from "element-plus"
-import { searchImUserApi } from "@/api/im"
-import type { ISearchImUserRes } from "@/types/api/im"
+import defaultIcon from "@/assets/icons/app.svg"
+import { searchImUserApi } from "@/api/auth"
+import type { ISearchImUserRes } from "@/types/auth"
 
 interface SelectedPerson {
   userId: string
@@ -209,7 +209,7 @@ export default defineComponent({
     }
 
     return {
-      emit, keyword, searching, searched, result, selected, avatarUrl,
+      emit, keyword, searching, searched, result, selected, avatarUrl, defaultIcon,
       reset, isSelected, addUser, addRaw, removeUser, runSearch, confirm
     }
   }
@@ -243,9 +243,6 @@ export default defineComponent({
     border-radius: 10px;
     background: var(--ds-neutral-0);
     border: 1px solid var(--ds-border);
-    font-size: 15px;
-    font-weight: var(--ds-weight-bold);
-    color: var(--ds-neutral-600);
 
     img { width: 100%; height: 100%; object-fit: cover; }
   }

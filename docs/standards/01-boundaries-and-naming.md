@@ -15,7 +15,7 @@
 | 跨组件共享状态 | `src/pinia/<domain>/*.ts` | 不把短命表单草稿塞全局 store |
 | 请求封装、存储、上传、校验 | `src/utils/...` 既有子目录 | 不新造与现有工具平行的第二套实现 |
 | 环境、菜单、主题令牌 | `src/config/`、`src/styles/` | 不把域名和令牌写进业务文件 |
-| 静态图标 | `src/assets/icons/` | 不在模板里内联重复的长 SVG（确有必要时见 `libraryTypeIcon.vue`） |
+| 静态图标 | `src/assets/icons/`，模板用 `<img>` 引用 | 禁止 `@element-plus/icons-vue` 图标与 `<el-icon>`；不在模板里内联长 SVG（确有必要时见 `libraryTypeIcon.vue`） |
 
 **统一约束**：先选择已有职责位置；只有确实跨多个使用方的稳定能力才提升共享位置。发现错位、冗余或多余抽象，直接按依赖方向重构并删除不需要的层，不因改动成本保留错位结构。
 
@@ -35,6 +35,8 @@
 | Pinia 导出 | `use` + 领域名 + `Store` | `useUserStore`、`useAppStore` | `userStore` |
 | 对外请求方法 | lowerCamelCase，精确 `Api` 后缀 | `getDigitalConfigApi` | `get_digital_config`、`getConfigAPI` |
 | 请求/响应接口 | `I` + 动作 + `Req` / `Res` | `IGetDigitalConfigReq` | `DigitalConfigRequest` |
+
+**图标硬规则（禁止 Element Plus 图标）**：界面图标一律是 `src/assets/icons/` 下的自有 `.svg`，模板用 `<img :src="..." alt="" aria-hidden="true">` 引用，资源走 `@/assets/icons/...`。**禁止 `import ... from "@element-plus/icons-vue"`、禁止 `<el-icon>`、禁止给 `el-button :icon` / `el-avatar :icon` 传图标组件**。Element Plus 只保留无图标的交互组件能力。`<img>` 加载的 SVG 是独立文档，`currentColor` 取不到外部 CSS 的 `color`，因此图标文件内**写死颜色**（品牌色 `#BF4A1B`；深色底/主色按钮用白色变体如 `cameraLight.svg`、`plusLight.svg`；danger 用 `deleteDanger.svg`），尺寸靠全局 `.ds-icon`（1em 跟随字号）或资源自带尺寸，不靠 `font-size` 继承。
 
 CSS 类名、HTML 属性与 BEM 仍用 kebab-case（例如 `class="navigation-bar"`、`:knowledge-source-id`）；**它们不是文件名，不受本规则约束**。
 

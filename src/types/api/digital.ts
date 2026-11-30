@@ -61,6 +61,7 @@ export interface ICreateDigitalReq {
 }
 export interface ICreateDigitalRes {
   digitalId: string
+  avatar: string
   digitalKey?: string
   digitalSecret?: string
 }

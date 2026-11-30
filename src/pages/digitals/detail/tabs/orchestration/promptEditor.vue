@@ -53,7 +53,7 @@
         <div class="ds-editor__head">
           <span>共 {{ prompt.variables.length }} 个变量</span>
           <el-button link type="primary" @click="addVariable">
-            <el-icon><Plus /></el-icon>添加变量
+            <img class="ds-icon btn-icon" :src="plusIcon" alt="" aria-hidden="true">添加变量
           </el-button>
         </div>
 
@@ -91,7 +91,7 @@
             <IdTagsEditor v-model="row.options" placeholder="输入选项后按回车" hint="" />
           </div>
           <el-button link type="danger" style="margin-top: 18px" @click="removeVariable(index)">
-            <el-icon><Delete /></el-icon>删除
+            <img class="ds-icon btn-icon" :src="deleteDangerIcon" alt="" aria-hidden="true">删除
           </el-button>
         </div>
       </div>
@@ -124,14 +124,15 @@
 
 <script lang="ts">
 import { defineComponent } from "vue"
-import { Delete, Plus } from "@element-plus/icons-vue"
+import plusIcon from "@/assets/icons/plus.svg"
+import deleteDangerIcon from "@/assets/icons/deleteDanger.svg"
 import { useDigitalWorkspace, type VariableRow } from "../../workspace"
 import FormCard from "@/pages/digitals/components/formCard.vue"
 import IdTagsEditor from "@/pages/digitals/components/idTagsEditor.vue"
 
 export default defineComponent({
   name: "PromptEditor",
-  components: { Delete, Plus, FormCard, IdTagsEditor },
+  components: { FormCard, IdTagsEditor },
   setup() {
     function shortId(prefix: string): string {
       return `${prefix}_${Math.random().toString(36).slice(2, 8)}`
@@ -167,7 +168,7 @@ export default defineComponent({
     )
     return {
       shortId, ws, prompt, promptDesc, addVariable,
-      removeVariable, insertVariable, varToken, variableOptions, Delete, Plus,
+      removeVariable, insertVariable, varToken, variableOptions, plusIcon, deleteDangerIcon,
       useDigitalWorkspace, FormCard, IdTagsEditor
     }
   }

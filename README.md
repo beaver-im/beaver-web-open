@@ -1,7 +1,7 @@
 # Beaver Open
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Vue](https://img.shields.io/badge/Vue-3.x-brightgreen.svg)](https://vuejs.org/)
 [![Element Plus](https://img.shields.io/badge/Element%20Plus-2.x-blue.svg)](https://element-plus.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
@@ -11,7 +11,7 @@
 
 架构定位说明：`beaver-server` 与核心客户端（`beaver-flutter` / `beaver-desktop`）自身即可构成完整的 IM 基础闭环；本仓库属于配套开放平台的可选开发者门户，不部署本仓库与开放平台扩展服务，核心即时通讯仍可独立正常运行。
 
-**当前版本：[3.0.4](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 文件为准，与 `package.json` 同步）
+**当前版本：[3.0.5](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 文件为准，与 `package.json` 同步）
 
 [English](README_EN.md) | [中文](README.md)
 

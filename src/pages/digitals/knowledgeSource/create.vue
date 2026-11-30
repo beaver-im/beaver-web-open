@@ -37,8 +37,8 @@
     >
 
     <div class="ks-create__bar">
-      <el-button link type="primary" class="ks-create__back" :icon="ArrowLeft" @click="backToList">
-        全部知识源
+      <el-button link type="primary" class="ks-create__back" @click="backToList">
+        <img class="ds-icon btn-icon" :src="arrowLeftIcon" alt="" aria-hidden="true">全部知识源
       </el-button>
     </div>
 
@@ -62,7 +62,7 @@
         @click="openEmptyDialog"
       >
         <span class="empty-card__icon">
-          <el-icon><FolderAdd /></el-icon>
+          <img class="ds-icon" :src="folderAddIcon" alt="" aria-hidden="true">
         </span>
         <span class="empty-card__body">
           <span class="empty-card__title">创建一个空的知识源</span>
@@ -189,7 +189,8 @@
 import { computed, defineComponent, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 import { ElMessage, type ElInput } from "element-plus"
-import { ArrowLeft, FolderAdd } from "@element-plus/icons-vue"
+import arrowLeftIcon from "@/assets/icons/arrowLeft.svg"
+import folderAddIcon from "@/assets/icons/folderAdd.svg"
 import { saveKnowledgeSourceApi } from "@/api/knowledge"
 import { DEFAULT_KNOWLEDGE_INDEX_CONFIG, type IKnowledgeIndexConfig } from "@/types/api/knowledge"
 import LibraryTypeIcon from "./libraryTypeIcon.vue"
@@ -206,7 +207,7 @@ import {
 
 export default defineComponent({
   name: "KnowledgeSourceCreatePage",
-  components: { LibraryTypeIcon, LinkCheckDialog, FolderAdd },
+  components: { LibraryTypeIcon, LinkCheckDialog },
   setup() {
     const route = useRoute()
     const router = useRouter()
@@ -371,7 +372,7 @@ export default defineComponent({
     return {
       digitalId, pending, creating, localInputRef, linkDialogVisible, linkDocType,
       emptyDialogVisible, emptyName, creatingEmpty, emptyNameInputRef,
-      ArrowLeft, pendingIconType, pendingTypeLabel, backToList, openEmptyDialog,
+      arrowLeftIcon, folderAddIcon, pendingIconType, pendingTypeLabel, backToList, openEmptyDialog,
       focusEmptyName, confirmEmptyCreate, createWithDocs, openLinkDialog, onLinkConfirmed,
       openLocalPick, onLocalInputChange, removePending
     }

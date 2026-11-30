@@ -1,7 +1,7 @@
 # Beaver Open
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Vue](https://img.shields.io/badge/Vue-3.x-brightgreen.svg)](https://vuejs.org/)
 [![Element Plus](https://img.shields.io/badge/Element%20Plus-2.x-blue.svg)](https://element-plus.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
@@ -11,7 +11,7 @@ Optional developer portal for Beaver IM built with Vue 3, Element Plus, and Type
 
 Architecture Note: `beaver-server` and the core clients (`beaver-flutter` / `beaver-desktop`) already form a complete IM core closed loop on their own. This repository is an optional developer portal for the open-platform extension; core IM runs independently and normally without it.
 
-**Current Version: [3.0.4](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `package.json`)
+**Current Version: [3.0.5](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `package.json`)
 
 [中文](README.md) | [English](README_EN.md)
 

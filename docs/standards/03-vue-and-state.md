@@ -45,9 +45,10 @@ export default defineComponent({
 
 - 设计令牌唯一真源是 [designSystem.css](../../src/styles/designSystem.css)：颜色、字号、间距、圆角一律用 `--ds-*`。Element Plus 的视觉覆写在 [elementOverrides.css](../../src/styles/elementOverrides.css)，全局骨架在 [global.css](../../src/styles/global.css)。
 - 新组件样式写在自身 `.vue` 的 `<style lang="less" scoped>`；不在组件里重定义 `--ds-*` 令牌。
-- 功能图标用 Element Plus 图标或 `src/assets/icons/` 下的 SVG；资源文件名按[第2章](01-boundaries-and-naming.md)小驼峰，如 `brandMark.svg`、`segmentSpark.svg`。
+- **图标一律自有 SVG + `<img>`**：只用 `src/assets/icons/` 下的 `.svg`，模板写 `<img :src="..." alt="" aria-hidden="true">`；**禁止 `@element-plus/icons-vue` 与 `<el-icon>`，禁止给 `el-button :icon` / `el-avatar :icon` 传图标组件**（完整规则见[第2章](01-boundaries-and-naming.md)图标硬规则）。
 - 资源引用统一走 `@/assets/icons/...`，路径中的文件名必须与磁盘一致；改名后同步改 `import` 与样式里的 `url(...)`。
-- CSS 类名用 kebab-case/BEM（`class="navigation-bar"`），不因为文件名改成小驼峰而改类名；图标要有 `aria-label` 或 `aria-hidden`。
+- `<img>` 中的 SVG 是独立文档、`currentColor` 不继承外部 `color`，图标文件内写死颜色：默认品牌色 `#BF4A1B`，深色遮罩/主色按钮用 `*Light.svg`（白），danger 用 `*Danger.svg`（红）。尺寸用全局 `.ds-icon`（1em，跟随父级 `font-size`）或组件内固定 px，不要依赖 `font-size` 继承给 `<img>`。
+- CSS 类名用 kebab-case/BEM（`class="navigation-bar"`），不因为文件名改成小驼峰而改类名；图标 img 一律带 `alt=""` 与 `aria-hidden="true"`。
 
 ## 4.4 评审检查
 

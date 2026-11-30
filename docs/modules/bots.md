@@ -19,13 +19,14 @@
 - 列表 `bot_list`，创建 `bot_create`，详情 `bot_detail`，更新 `bot_update`，删除 `bot_delete`。
 - 启停 `bot_set_status`；重置密钥 `bot_reset_secret`；申请 Work ID `bot_work_id_apply`。
 - 成员：`bot_set_admins`（管理员）与 `bot_set_viewers`（仅「部分公开」可见）。
-- 可见性取值 `private | partial | public`；列表卡片视觉复用 [digitals/components/cardVisual.ts](../../src/pages/digitals/components/cardVisual.ts)（`iconLetter` / `iconColorFor` / `iconTint`），不要另写一套配色。
+- 可见性取值 `private | partial | public`；列表卡片头像直接展示接口返回的 `avatar`，不画首字母兜底。`cardVisual.ts` 现在只服务工具箱 / 知识源卡片。
 
 ## 9.3 创建与凭据
 
 1. 列表页调用 `createBotApi`，成功后把 `webhookUrl` / `token` / `secret` 写入 `setBotCredentialFlash(...)`，再 `router.push` 到详情。
-2. 详情页的「开发者选项」读取 `botCredentialFlash` 展示明文；详情接口返回的 `webhookUrl` 已脱敏成 `***`，token 只存哈希，事后无法重建。
-3. 用户确认保存后调用 `clearBotCredentialFlash()`。明文不写 `localStorage`、不进 URL。
+2. 创建响应与详情都返回 `avatar`：未传头像时由 open 落 `DefaultBotAvatar`，前端设置页直接展示，不再用首字母兜底。
+3. 详情页的「开发者选项」读取 `botCredentialFlash` 展示明文；详情接口返回的 `webhookUrl` 已脱敏成 `***`，token 只存哈希，事后无法重建。
+4. 用户确认保存后调用 `clearBotCredentialFlash()`。明文不写 `localStorage`、不进 URL。
 
 ## 9.4 改动提示
 

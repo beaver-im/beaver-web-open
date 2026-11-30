@@ -34,11 +34,10 @@
             :disabled="uploadingIcon"
             @click="pickIcon"
           >
-            <img v-if="form.icon" :src="form.icon" alt="">
-            <template v-else>{{ (form.name || "?").slice(0, 1) }}</template>
+            <img :src="form.icon || defaultIcon" alt="">
             <span class="identity__mask">
-              <el-icon v-if="uploadingIcon" class="is-loading"><Loading /></el-icon>
-              <el-icon v-else><Camera /></el-icon>
+              <img v-if="uploadingIcon" class="ds-icon is-loading" :src="loadingLightIcon" alt="" aria-hidden="true">
+              <img v-else class="ds-icon" :src="cameraLightIcon" alt="" aria-hidden="true">
             </span>
           </button>
           <input
@@ -90,7 +89,9 @@
 import { defineComponent, reactive, ref, type PropType } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage, ElMessageBox } from "element-plus"
-import { Camera, Loading } from "@element-plus/icons-vue"
+import cameraLightIcon from "@/assets/icons/cameraLight.svg"
+import loadingLightIcon from "@/assets/icons/loadingLight.svg"
+import defaultIcon from "@/assets/icons/app.svg"
 import { deleteOAuthAppApi, updateOAuthAppApi } from "@/api/oauth"
 import { uploadFile } from "@/utils/upload"
 import type { IOAuthAppInfo } from "@/types/api/oauth"
@@ -98,7 +99,7 @@ import FormCard from "@/pages/digitals/components/formCard.vue"
 
 export default defineComponent({
   name: "OAuthSettingsTab",
-  components: { FormCard, Camera, Loading },
+  components: { FormCard },
   props: {
     app: {
       type: Object as PropType<IOAuthAppInfo>,
@@ -209,7 +210,7 @@ export default defineComponent({
     }
 
     return {
-      form, saving, deleting, uploadingIcon, iconInputRef,
+      form, saving, deleting, uploadingIcon, iconInputRef, cameraLightIcon, loadingLightIcon, defaultIcon,
       pickIcon, onIconChange, saveAll, removeApp
     }
   }
@@ -235,9 +236,6 @@ export default defineComponent({
     border-radius: 14px;
     border: 1px solid var(--ds-border);
     background: var(--ds-neutral-50);
-    font-size: 20px;
-    font-weight: var(--ds-weight-bold);
-    color: var(--ds-neutral-600);
     overflow: hidden;
     cursor: pointer;
 

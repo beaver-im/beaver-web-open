@@ -24,7 +24,29 @@ export interface ILoginRes {
   token: string
   userId: string
   nickName: string
+  avatar: string
   expireAt: number
+}
+
+// 当前登录用户资料（刷新验票时拉取，不含 token）
+export interface IUserInfoRes {
+  userId: string
+  nickName: string
+  avatar: string
+}
+
+// 用户搜索（按用户 ID 或邮箱精确查一个用户）
+export interface ISearchImUserReq {
+  keyword: string
+  /** userId=按用户ID / email=按邮箱，默认 email */
+  type?: "userId" | "email"
+}
+export interface ISearchImUserRes {
+  userId: string
+  nickName: string
+  avatar: string
+  email?: string
+  abstract?: string
 }
 
 // API通用响应结构

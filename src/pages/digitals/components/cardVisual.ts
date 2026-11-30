@@ -18,16 +18,11 @@
  *
  * beaver-open-header-v1
  *
- * 卡片首字母图标与配色，工具箱 / MCP / 知识源三处共用。
+ * 工具箱 / MCP / 知识源卡片的图标底色。所有头像与图标位一律用图片，不用首字母或数字兜底。
  * 移植自 cloud-console 的视觉约定，保持跨模块一致。
  */
 
 const ICON_TINTS = ["#e8f3ff", "#e8faf0", "#fff7e8", "#f3e8ff", "#ffe8f0", "#e8fffb"]
-const ICON_INKS = ["#1d4ed8", "#1a7f4b", "#a9660a", "#7c3aed", "#be185d", "#0d9488"]
-
-export function iconLetter(name: string): string {
-  return (name || "?").trim().slice(0, 1).toUpperCase()
-}
 
 export function iconTint(seed: string): string {
   let n = 0
@@ -35,15 +30,6 @@ export function iconTint(seed: string): string {
     n += seed.charCodeAt(i)
   }
   return ICON_TINTS[n % ICON_TINTS.length]
-}
-
-/** 与 iconTint 同序的暗色文字，保证浅底卡片首字母图标可读性。 */
-export function iconColorFor(seed: string): string {
-  let n = 0
-  for (let i = 0; i < seed.length; i++) {
-    n += seed.charCodeAt(i)
-  }
-  return ICON_INKS[n % ICON_INKS.length]
 }
 
 /** 把 http(s) 端点收敛成 host 展示，出错时原样返回。 */

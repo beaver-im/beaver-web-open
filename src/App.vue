@@ -41,6 +41,8 @@ export default defineComponent({
       const searchParams = new URLSearchParams(window.location.search)
       const code = searchParams.get("code")
       const error = searchParams.get("error")
+
+      // 非 OAuth 回调无需处理：启动验票已在 main.ts 挂载前完成
       if (!code && !error) return
 
       const clearParams = () => {

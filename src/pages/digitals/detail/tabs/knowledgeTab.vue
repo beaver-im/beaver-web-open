@@ -46,11 +46,10 @@
       <h3 class="ks-head__title">知识源</h3>
       <el-button
         type="primary"
-        :icon="Plus"
         :disabled="mode !== 'prompt' || needsSave"
         @click="goCreate"
       >
-        创建知识源
+        <img class="ds-icon btn-icon" :src="plusLightIcon" alt="" aria-hidden="true">创建知识源
       </el-button>
     </div>
 
@@ -63,7 +62,7 @@
           @click="goCreate"
         >
           <div class="tool-card__body tool-card__body--entry">
-            <el-icon class="tool-card__plus-icon"><Plus /></el-icon>
+            <img class="tool-card__plus-icon" :src="createEntryIcon" alt="" aria-hidden="true">
             <span class="tool-card__entry-label">创建知识源</span>
             <span class="tool-card__entry-hint">组合多份在线文档或本地文件供智能体检索</span>
           </div>
@@ -79,7 +78,7 @@
           <div class="tool-card__body">
             <div class="tool-card__row">
               <span class="tool-card__icon" :style="{ background: iconTint(source.name) }">
-                {{ iconLetter(source.name) }}
+                <img class="tool-card__mcp-icon" :src="defaultIcon" alt="" aria-hidden="true">
               </span>
               <div class="tool-card__text">
                 <span class="tool-card__title">{{ source.name }}</span>
@@ -104,11 +103,13 @@
 import { computed, defineComponent, onMounted, ref, watch } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage } from "element-plus"
-import { Plus } from "@element-plus/icons-vue"
+import plusLightIcon from "@/assets/icons/plusLight.svg"
+import createEntryIcon from "@/assets/icons/createEntry.svg"
+import defaultIcon from "@/assets/icons/app.svg"
 import { listKnowledgeSourceApi } from "@/api/knowledge"
 import type { IKnowledgeSourceItem } from "@/types/api/knowledge"
 import { useDigitalWorkspace } from "../workspace"
-import { iconLetter, iconTint } from "@/pages/digitals/components/cardVisual"
+import { iconTint } from "@/pages/digitals/components/cardVisual"
 
 export default defineComponent({
   name: "DigitalsKnowledgeTab",
@@ -190,7 +191,7 @@ export default defineComponent({
     })
 
     return {
-      mode, needsSave, sources, loading, creating, Plus, iconTint, iconLetter,
+      mode, needsSave, sources, loading, creating, plusLightIcon, iconTint, defaultIcon, createEntryIcon,
       sourceSummary, createDigitalFirst, goCreate, openSource
     }
   }

@@ -41,10 +41,9 @@
             @click="pickAvatar"
           >
             <img v-if="draft.avatar" :src="draft.avatar" alt="">
-            <template v-else>{{ (draft.name || "?").slice(0, 1) }}</template>
             <span class="identity__mask">
-              <el-icon v-if="uploadingAvatar" class="is-loading"><Loading /></el-icon>
-              <el-icon v-else><Camera /></el-icon>
+              <img v-if="uploadingAvatar" class="ds-icon is-loading" :src="loadingLightIcon" alt="" aria-hidden="true">
+              <img v-else class="ds-icon" :src="cameraLightIcon" alt="" aria-hidden="true">
             </span>
           </button>
           <input
@@ -135,12 +134,11 @@
           </div>
           <span v-else class="members__empty">暂未选择</span>
           <el-button
-            :icon="Plus"
             :disabled="draft.visibility !== 'partial'"
             title="仅「部分公开」时可添加人员"
             @click="memberPickerVisible = true"
           >
-            添加
+            <img class="ds-icon btn-icon" :src="plusIcon" alt="" aria-hidden="true">添加
           </el-button>
         </div>
       </el-form-item>
@@ -164,7 +162,9 @@
 import { computed, defineComponent, ref } from "vue"
 import { useRouter } from "vue-router"
 import { ElMessage, ElMessageBox } from "element-plus"
-import { Camera, Loading, Plus } from "@element-plus/icons-vue"
+import cameraLightIcon from "@/assets/icons/cameraLight.svg"
+import loadingLightIcon from "@/assets/icons/loadingLight.svg"
+import plusIcon from "@/assets/icons/plus.svg"
 import {
   applyWorkIdApi,
   deleteDigitalApi,
@@ -180,7 +180,7 @@ import { useDigitalWorkspace } from "../workspace"
 
 export default defineComponent({
   name: "DigitalsSettingsTab",
-  components: { FormCard, IdTagsEditor, MemberPickerDialog, Camera, Loading },
+  components: { FormCard, IdTagsEditor, MemberPickerDialog },
   setup() {
     const ws = useDigitalWorkspace()
     const { isNew, draft, digital, digitalId } = ws
@@ -345,7 +345,7 @@ export default defineComponent({
     return {
       isNew, draft, admins, viewers, saving, deleting, applyingWorkId, uploadingAvatar,
       avatarInputRef, memberPickerVisible, visibilityDesc, workId, VISIBILITY_CHOICES,
-      Plus, pickAvatar, onAvatarChange, onApplyWorkId, removeViewer, onMembersPicked,
+      cameraLightIcon, loadingLightIcon, plusIcon, pickAvatar, onAvatarChange, onApplyWorkId, removeViewer, onMembersPicked,
       saveAll, removeDigital
     }
   }
