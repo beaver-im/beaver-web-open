@@ -2,7 +2,7 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-open
- * https://github.com/wsrh8888/beaver-open
+ * https://github.com/beaver-im/beaver-web-open
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
