@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   开发者选项：只展示数字伙伴开放能力下的三个值 —— 机器人 ID / DigitalKey / DigitalSecret。
   机器人 ID 就是 OpenDigital.DigitalID，它本身就是这个数字伙伴的 UserModel.UserID，
   没有独立的 robot_id 列，所以这里直接展示 digitalId。

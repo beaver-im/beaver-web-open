@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   端配置：先勾选要接入的端，勾上哪个才出现哪个的配置卡。
   三端共用底部一个保存：点一次把三端的 enabled 与字段一起写库（未勾选的端写 enabled=false）。
 -->

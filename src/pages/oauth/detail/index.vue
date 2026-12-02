@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   OAuth 应用详情：设置 / 端配置 / 开发者选项。
   「设置」「开发者选项」与智能体、推送机器人同名同骨架，中间一块是 OAuth 独有的端接入配置。
 -->

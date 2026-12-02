@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   设置分区：图标 & 名称 / 描述 / 启用状态。
   OAuth 应用不参与 IM 搜索，所以没有「可见范围」和「已选人员」，这里只放应用自身信息。
 -->

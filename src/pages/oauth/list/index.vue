@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://wsrh8888/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   OAuth 应用列表：与推送机器人、智能体同一套卡片布局。
   点击入口卡弹窗填名称 + 描述，确认即落库，然后直接进入开发者选项
   （OAuthSecret 只在创建时明文一次）。
