@@ -56,7 +56,7 @@ request.interceptors.request.use(
     const headers = AxiosHeaders.from(requestConfig.headers)
     headers.set("deviceId", localStorage.getItem("deviceId") || "")
 
-    // 显式带 Authorization 的是第三平面上传票，不要再塞登录 Token
+    // 显式带 Authorization 的是 beaver:upload 上传能力票，不要再塞登录 Token
     if (!headers.has("Authorization")) {
       headers.set("Token", readUserInfo<ILoginRes>()?.token || "")
     }
