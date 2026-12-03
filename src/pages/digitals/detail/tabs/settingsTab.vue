@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   设置分区：图标 & 名称 / 描述 / 工号（IM user_id，手动申请，只读） / 管理员 / 可见范围 / 已选人员。
   - 头像是一个 file input：点一下选图，上传后把 URL 写进 draft.avatar，随「保存」一起提交；
   - 可见范围改成下拉框（非公开 / 公开 / 部分公开），下面跟一行当前口径说明；

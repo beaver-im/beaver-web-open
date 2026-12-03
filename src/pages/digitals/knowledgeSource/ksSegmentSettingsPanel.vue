@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   文本分段与清洗：添加文件向导第二步 / 单文档分段设置共用。
   结构对齐 cloud-console 的 KsSegmentSettingsPanel，图标改为内联 SVG 以免引入静态资源。
 -->

@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   知识源文档类型图标：word / excel / faq。
   图标本体是 src/assets/icons/libraryType{Word,Excel,Faq}.svg 静态资源，模板只用 img 引用，不内联 SVG。
 -->

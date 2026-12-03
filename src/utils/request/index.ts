@@ -15,8 +15,6 @@
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * beaver-open-header-v1
  */
 
 import type { AxiosError, AxiosRequestConfig } from "axios"
@@ -58,7 +56,7 @@ request.interceptors.request.use(
     const headers = AxiosHeaders.from(requestConfig.headers)
     headers.set("deviceId", localStorage.getItem("deviceId") || "")
 
-    // 显式带 Authorization 的是第三平面上传票，不要再塞登录 Token
+    // 显式带 Authorization 的是 beaver:upload 上传能力票，不要再塞登录 Token
     if (!headers.has("Authorization")) {
       headers.set("Token", readUserInfo<ILoginRes>()?.token || "")
     }

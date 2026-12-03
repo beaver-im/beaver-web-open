@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   工具分区：只读展示平台工具/MCP 目录，并维护 MCP 注册表条目。
   工具与 MCP 的启用属于用户本机 WorkBuddy 能力，不写云端 Agent 编排，
   因此这里不再提供「绑定到本智能体」的操作。

@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   开发者选项：只展示 OAuth 登录需要的两个值 —— OAuth ID / OAuthSecret。
   OAuthSecret 明文只在创建 / 重置时返回一次，详情接口只返回掩码。
 -->

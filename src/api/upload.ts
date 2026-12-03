@@ -16,8 +16,6 @@
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
- * beaver-open-header-v1
- *
  * 上传两段式（均经网关）：
  * 1) 登录面 BFF 代领 beaver:upload 短时票
  * 2) 浏览器带票打 asset file_public/upload

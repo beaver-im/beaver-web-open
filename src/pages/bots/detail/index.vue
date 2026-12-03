@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   推送机器人详情：只有「设置」和「开发者选项」两个分区，与智能体详情同一套骨架。
   接入信息属于开发者视角（凭据、Webhook），归到开发者选项；其余（名称、头像、描述、
   可见范围、人员）都是产品配置，归到设置。

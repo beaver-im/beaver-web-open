@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   设置分区：图标 & 名称 / 描述 / 可见范围 / 已选人员 / 管理员。
   名称、头像、描述都存在 IM 用户资料里（BotID 即 UserModel.UserID），这里只是代理编辑。
 -->

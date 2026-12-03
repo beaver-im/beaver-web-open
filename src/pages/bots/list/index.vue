@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   推送机器人列表：与智能体列表同一套卡片布局。
   卡片首位是虚线入口卡，点它弹窗填名称 + 描述，确认后直接落库并进入开发者选项
   （Webhook URL / Token / 签名密钥只在创建时明文一次，必须当场展示）。

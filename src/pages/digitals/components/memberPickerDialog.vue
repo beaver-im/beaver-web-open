@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   选择人员面板：可见范围选「部分公开」时，用来挑「已选人员」。
   - 输入用户 ID 或邮箱，走 friend 域的用户搜索接口精确查一个用户；
   - 结果卡片点「添加」进已选列表，已选列表可逐个移除；

@@ -16,8 +16,6 @@
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
- * beaver-open-header-v1
- *
  * 工具箱 / MCP / 知识源卡片的图标底色。所有头像与图标位一律用图片，不用首字母或数字兜底。
  * 移植自 cloud-console 的视觉约定，保持跨模块一致。
  */

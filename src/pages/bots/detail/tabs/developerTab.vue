@@ -16,8 +16,6 @@
   Do not remove, alter, or replace this copyright and license header.
   Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
 
-  beaver-open-header-v1
-
   开发者选项：只展示推送机器人接入所需的四个值 —— Bot ID / Webhook URL / Token / 签名密钥。
   Webhook URL 里的 token 在详情接口里被脱敏成 ***，token 本身只存哈希、事后无法重建，
   所以真正的完整地址与 token 只在创建时返回一次（credentialFlash），其余时候显示「未持有」。
