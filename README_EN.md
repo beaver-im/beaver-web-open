@@ -1,6 +1,6 @@
 # Beaver Open
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Vue](https://img.shields.io/badge/Vue-3.x-brightgreen.svg)](https://vuejs.org/)
 [![Element Plus](https://img.shields.io/badge/Element%20Plus-2.x-blue.svg)](https://element-plus.org/)
@@ -114,7 +114,7 @@ If this project helps you, feel free to leave a Star.
 
 ## License & Legal Disclaimer
 
-This project is licensed under the [MIT License](LICENSE) — see [LICENSE](LICENSE).
+This project is licensed under the [Apache-2.0 License](LICENSE) — see [LICENSE](LICENSE).
 
 Summary:
 
